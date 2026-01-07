@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Floréa | El lenguaje de las flores</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --verde: #2e7d32;
+    --verde-claro: #a5d6a7;
+    --fondo: #f7faf7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--fondo);
+    color: #222;
+}
+
+/* NAV */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255,255,255,.95);
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 18px;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0,0,0,.08);
+}
+
+nav button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+nav button:hover { color: var(--verde); }
+
+/* SECTIONS */
+section {
+    padding: 120px 80px;
+    min-height: 100vh;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+.section-title {
+    font-size: 2.7rem;
+    margin-bottom: 30px;
+}
+
+/* HERO */
+#inicio {
+    background: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)),
+    url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6") center/cover;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#inicio p {
+    max-width: 520px;
+    margin: 20px 0;
+    font-size: 1.2rem;
+}
+
+/* CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap: 30px;
+}
+
+.card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,.12);
+    transition: transform .3s;
+}
+
+.card:hover { transform: translateY(-10px); }
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card div { padding: 20px; }
+
+/* CUIDADOS */
+button.action {
+    background: var(--verde);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 30px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.hidden { display: none; }
+
+.info {
+    margin-top: 20px;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.1);
+}
+
+/* FOOTER */
+footer {
+    background: var(--verde);
+    color: white;
+    padding: 60px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <button onclick="go('inicio')">Inicio</button>
+    <button onclick="go('colecciones')">Colecciones</button>
+    <button onclick="go('significados')">Significados</button>
+    <button onclick="go('cuidados')">Cuidados</button>
+    <button onclick="go('galeria')">Galería</button>
+    <button onclick="go('contacto')">Contacto</button>
+</nav>
+
+<section id="inicio">
+    <h1>Floréa</h1>
+    <p>
+        Floréa es un espacio dedicado a explorar el arte, la ciencia
+        y el lenguaje emocional de las flores alrededor del mundo.
+    </p>
+</section>
+
+<section id="colecciones">
+    <h2 class="section-title">Colecciones</h2>
+    <div class="cards">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946">
+            <div>
+                <h3>Flores y emociones</h3>
+                <p>Las flores comunican amor, gratitud, duelo y esperanza.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+            <div>
+                <h3>Flores exóticas</h3>
+                <p>Especies únicas de climas tropicales y regiones remotas.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1468327768560-75b778cbb551">
+            <div>
+                <h3>Flores de temporada</h3>
+                <p>Florecen en épocas específicas del año.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9">
+            <div>
+                <h3>Flores por región</h3>
+                <p>La flora varía según cultura y ubicación geográfica.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="significados">
+    <h2 class="section-title">Significados</h2>
+    <p>
+        Desde la antigüedad, las flores han tenido significados simbólicos.
+        El color rojo se asocia con el amor, el blanco con la pureza y el
+        amarillo con la amistad y la alegría.
+    </p>
+    <p>
+        Diferentes culturas utilizan flores en rituales, celebraciones
+        y expresiones artísticas.
+    </p>
+</section>
+
+<section id="cuidados">
+    <h2 class="section-title">Cuidados</h2>
+    <button class="action" onclick="toggleInfo('basicos')">Cuidados básicos</button>
+    <button class="action" onclick="toggleInfo('avanzados')">Cuidados avanzados</button>
+
+    <div id="basicos" class="info hidden">
+        <p>🌱 Riego moderado, buena iluminación natural y drenaje adecuado.</p>
+    </div>
+
+    <div id="avanzados" class="info hidden">
+        <p>🌿 Control de humedad, fertilización específica y poda regular.</p>
+    </div>
+</section>
+
+<section id="galeria">
+    <h2 class="section-title">Galería</h2>
+    <div class="cards">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1524594169683-3f1a4f93d8c1">
+            <div><p>Fotografía editorial floral</p></div>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1504196606672-aef5c9cefc92">
+            <div><p>Detalles macro de flores</p></div>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1477414348463-c0eb7f1359b6">
+            <div><p>Colecciones visuales</p></div>
+        </div>
+    </div>
+</section>
+
+<section id="contacto">
+    <h2 class="section-title">Contacto</h2>
+    <p>📧 contacto@florea.com</p>
+    <p>📸 Instagram · Facebook · Pinterest</p>
+</section>
+
+<footer>
+    <p>© 2026 Floréa · Sitio web botánico</p>
+</footer>
+
+<script>
+function go(id) {
+    document.getElementById(id).scrollIntoView();
+}
+
+function toggleInfo(id) {
+    document.getElementById(id).classList.toggle("hidden");
+}
+</script>
+
+</body>
+</html>
